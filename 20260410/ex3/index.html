@@ -1,0 +1,81 @@
+<div id="app">
+    <p>姓名：{{ name }}</p>
+    <p>年齡：{{ age }}</p>
+    <p>自我介紹：{{ name }} 今年 {{ age }} 歲</p>
+  </div>
+  
+  <script>
+  Vue.createApp({
+    data() {
+      return {
+        name: "小華",
+        age: 20
+      }
+    }
+  }).mount("#app")
+  </script>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <div id="app">
+    <p>你點了 {{ count }} 次</p>
+    <button @click="addOne">點我</button>
+    <button @click="reset">重設</button>
+  </div>
+  
+  <script>
+  Vue.createApp({
+    data() {
+      return { count: 0 }
+    },
+    methods: {
+      addOne() {
+        this.count++
+      },
+      reset() {
+        this.count = 0
+      }
+    }
+  }).mount("#app")
+  </script>
+<div id="app">
+    <input v-model="name" placeholder="輸入你的名字" />
+    <p>你好，{{ name }}！</p>
+  </div>
+  
+  <script>
+  Vue.createApp({
+    data() {
+      return { name: "" }
+    }
+  }).mount("#app")
+  </script>
+<div id="app">
+    <button @click="show = !show">切換顯示</button>
+    <p v-if="show">👋 你看到我了！</p>
+    <p v-else>（已隱藏）</p>
+  </div>
+  
+  <script>
+  Vue.createApp({
+    data() {
+      return { show: true }
+    }
+  }).mount("#app")
+  </script>
+      <div id="app">
+        <ul>
+          <li v-for="fruit in fruits" :key="fruit">
+            {{ fruit }}
+          </li>
+        </ul>
+      </div>
+      
+      <script>
+      Vue.createApp({
+        data() {
+          return {
+            fruits: ["蘋果", "香蕉", "芒果", "草莓"]
+          }
+        }
+      }).mount("#app")
+      </script>
+      
